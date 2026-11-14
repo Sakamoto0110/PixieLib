@@ -76,3 +76,14 @@ TASKLIST for decomposition. New closures preserve roadmap intent and outcome,
 link evidence and important nested decisions, and record the Git planning
 baseline. Earlier archive records remain unchanged; completed TODO/task lists
 are not copied into new closures. The project policy owns this adoption.
+
+## Explicit Events tracking segments
+
+The prepared [Events guide](../modules/events/TRACKING.md) selects only new
+segments after `<!-- vaw-tracking:1 -->` through its `tracking.json`. Those work
+and record fields follow the discovered VAW planning/documentation contracts and
+native tracking checker. The legacy JSON schema still owns metadata and existing
+legacy records; it is not retroactively changed to reinterpret them. New module
+HISTORY is an on-demand owner for actual roadmap closure in the selected scope.
+The project checker and full workspace catalog checks remain required alongside
+the native tracking check. Presence of this guidance is not activation.

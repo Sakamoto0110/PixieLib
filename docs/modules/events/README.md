@@ -40,3 +40,14 @@ button.Press();  // runs the lambda; it is removed when s dies
 ```
 
 The contract is the [technical reference](REFERENCE.md).
+
+
+## Reading routes
+
+- [Module manifest](MANIFEST.md): source, tests and documentation owners.
+- [Issue register](ISSUES.md): retained historical fixed defects; their presence does not imply new or open problems.
+
+## Accepted tracking changes
+
+[HISTORY](HISTORY.md) owns adoption context and closure; [CHANGELOG](CHANGELOG.md)
+provides the corresponding minute-dated human summary.

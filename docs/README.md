@@ -89,3 +89,16 @@ records the point/vector compatibility change. The
 | [Task template](templates/TASKLIST-SECTION.md) | Child decomposition without duplicating the parent |
 | [Closure template](templates/CLOSURE-RECORD.md) | Preserved roadmap intent, outcome, evidence and Git baseline |
 | [Other templates](templates/) | Module, proposal and legacy record shapes |
+
+
+## Events tracking adoption
+
+- [Selected planning and record rules](modules/events/TRACKING.md).
+- [Preparation evidence and activation limits](modules/events/ADOPTION-EVIDENCE.md).
+
+Existing history and archive routes remain unchanged.
+
+## Events adoption records
+
+- [Events HISTORY](modules/events/HISTORY.md): accepted tracking changes and evidence.
+- [Events CHANGELOG](modules/events/CHANGELOG.md): paired human-readable changes.

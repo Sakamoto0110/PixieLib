@@ -50,3 +50,16 @@ Runtime scenarios: none
   the 2023 code it was ported from, and its three bugs, are in
   [PXL-ARCHIVE-005](../../archive/diagnosis-2023-code-2026-10-02.md).
 - [`ISSUES.md`](ISSUES.md): the confirmed defects.
+
+
+## Tracking scope
+
+[Events tracking](TRACKING.md) defines the explicitly selected new segments and
+new record ownership. [Adoption evidence](ADOPTION-EVIDENCE.md) distinguishes
+qualification from activation. Existing issues and technical contracts retain
+their original meaning.
+
+## Accepted tracking changes
+
+[HISTORY](HISTORY.md) owns adoption context and closure; [CHANGELOG](CHANGELOG.md)
+provides the corresponding minute-dated human summary.
