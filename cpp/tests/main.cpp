@@ -15,11 +15,14 @@ void TestVec();
 void TestMat();
 void TestSegment();
 #endif
+#ifdef PIXIE_TEST_EVENTS
 void TestCallback();
 void TestEventHandler();
 void TestSubscription();
 void TestEvent();
 void TestAcrossModules();
+
+#endif
 
 int main() {
     TestSize();
@@ -35,11 +38,14 @@ int main() {
     TestMat();
     TestSegment();
 #endif
+#ifdef PIXIE_TEST_EVENTS
     TestCallback();
     TestEventHandler();
     TestSubscription();
     TestEvent();
     TestAcrossModules();
+
+#endif
 
     if (pxCheckFailures == 0)
         std::printf("all checks passed\n");

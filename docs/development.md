@@ -73,6 +73,11 @@ that are worth running before a push:
   the integer arithmetic must never be undefined behavior.
 - `-DPIXIE_MATH=OFF`: the primitives and the events build and pass without
   GLM.
+- `-DPIXIE_EVENTS=OFF`: omit the Events target and its tests, without discovering
+  or requiring Threads. Events remains enabled by default. Combine this with
+  `-DPIXIE_MATH=OFF` for primitives alone; their tests remain available. The CI
+  configuration also sets `-DCMAKE_DISABLE_FIND_PACKAGE_Threads=TRUE` to detect
+  accidental thread dependencies in that primitive-only configuration.
 
 CI includes MSVC. The [local MSVC runtime record](archive/msvc-md-validation-2026-10-28.md)
 also preserves a bounded Windows run with `/MD` in Release and Debug; it is not

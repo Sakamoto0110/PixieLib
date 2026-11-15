@@ -33,6 +33,11 @@ module, so that whoever only wants the primitives does not pull it (1.10). It
 was ported from the `pxEvents.hpp` of 2023 (branch `indev`, `b961405`); the
 2023 `EventArgs`, `NOT_USE_STL`, `Dump`, and logger were left out (4.6).
 
+The CMake option `PIXIE_EVENTS` defaults to `ON`. Disable it when consuming only
+other modules: no Events target or Events tests are created, and Threads is
+neither discovered nor required. With Events enabled, `Threads::Threads` remains
+a required interface dependency; the runtime synchronization contract is unchanged.
+
 A handler owns copies of its callbacks, and a callback owns its callable.
 Handlers share the lifetime of an active dispatch's storage. Subscriptions
 and forward links refer to that storage weakly.
