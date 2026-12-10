@@ -37,7 +37,7 @@ evidence. Machine-local bindings route configuration and are not durable authori
 
 ## Authority
 
-The [Pixie workspace policy](../../../../.governance/workplaces/void-workplace/docs/governance/documentation-policy.md)
+The [Pixie workspace policy](../../../.governance/workplaces/void-workplace/docs/governance/documentation-policy.md)
 is the adopted parent for shared constraints and cross-project coordination.
 Its applicable rules take precedence within that scope. PixieLib retains its
 source, public API, layout and numeric contracts, build wiring, product acceptance

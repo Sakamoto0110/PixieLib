@@ -26,8 +26,8 @@ owner of each fact. Contracts define requirements; records describe what was
 verified at a specific baseline.
 
 The [filesystem map](../FILESYSTEM.md) is the short local entry. The
-[workspace entry](../../../.governance/workplaces/void-workplace/README.md) routes
-shared coordination, and its [policy](../../../.governance/workplaces/void-workplace/docs/governance/documentation-policy.md)
+[workspace entry](../../.governance/workplaces/void-workplace/README.md) routes
+shared coordination, and its [policy](../../.governance/workplaces/void-workplace/docs/governance/documentation-policy.md)
 governs applicable shared constraints. PixieLib keeps the technical owners below;
 peer consumption does not imply parent authority. Unavailable workspace routes
 are explicitly not validated in a standalone checkout.
