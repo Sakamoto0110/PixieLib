@@ -12,8 +12,8 @@
 **Indexing:** include
 
 PixieLib owns its C++/C# primitives, math, events and shared layout contracts.
-The [workspace entry](../../.governance/workplaces/void-workplace/README.md)
-routes shared coordination; the [workspace policy](../../.governance/workplaces/void-workplace/docs/governance/documentation-policy.md)
+The [workspace entry](../.governance/workplaces/void-workplace/README.md)
+routes shared coordination; the [workspace policy](../.governance/workplaces/void-workplace/docs/governance/documentation-policy.md)
 is the adopted parent for applicable shared constraints. The
 [local policy](docs/governance/documentation-policy.md#authority) names the
 technical owners and local procedures. Consuming a peer contract does not

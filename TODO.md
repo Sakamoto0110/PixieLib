@@ -48,3 +48,33 @@ introduces no new product task or acceptance decision.
 Use the [history index](docs/history/README.md) for delivered work, original
 planning records and evidence limits. Library qualification, publication and
 downstream consumer adoption retain their separate scopes.
+
+
+<!-- vaw-tracking:1 -->
+
+## PXL-EVENTS-ADOPTION-T001
+
+**Work ID:** PXL-EVENTS-ADOPTION-T001
+**Parent:** [PXL-EVENTS-ADOPTION-R001](ROADMAP.md#pxl-events-adoption-r001)
+**Status:** completed
+**Evidence:** [Qualified preparation](docs/modules/events/ADOPTION-EVIDENCE.md#qualified-preparation).
+**Acceptance:** A1: prepare and qualify the bounded change set and recovery rehearsal.
+**Child report:** none
+
+Owner instruction, 14/11/2026 (English translation): "Prepare real adoption of
+Events in PixieLib, aligning docs, profiles, bindings and the eight packages.
+Validate the workspace and rehearse recovery without migrating. Preserve records,
+frozen campaigns and the old VAW. Stop if a VAW failure occurs."
+
+## PXL-EVENTS-ADOPTION-T002
+
+**Work ID:** PXL-EVENTS-ADOPTION-T002
+**Parent:** [PXL-EVENTS-ADOPTION-R001](ROADMAP.md#pxl-events-adoption-r001)
+**Status:** completed
+**Evidence:** [Actual adoption](docs/modules/events/ADOPTION-EVIDENCE.md#actual-adoption).
+**Acceptance:** A2-A3: separately authorized application, actual post-adoption checks and preserved recovery.
+**Child report:** none
+
+The separate migration gate was satisfied by the owner on 14/11/2026 for the
+canonical-root transition. The earlier preparation instruction retains its
+original no-migration scope. No TASKLIST is needed for this bounded grouping.

@@ -8,21 +8,22 @@ add_executable(pixie_tests
     pxColorRgba.test.cpp
     pxColorHsl.test.cpp
     pxToString.test.cpp
-    pxCallback.test.cpp
-    pxEventHandler.test.cpp
-    pxSubscription.test.cpp
-    pxEvent.test.cpp
-    pxEventsAcrossModules.test.cpp
 )
-target_link_libraries(pixie_tests PRIVATE pixie::pixie pixie::events)
+target_link_libraries(pixie_tests PRIVATE pixie::pixie)
 
-# A second module for the events, a shared library that hides its symbols as a DLL does, so it has
-# its own copy of each type's tag (pxEventsOtherModule.hpp).
-add_library(pixie_tests_module SHARED pxEventsOtherModule.cpp)
-target_link_libraries(pixie_tests_module PRIVATE pixie::events)
-target_compile_definitions(pixie_tests_module PRIVATE PX_OTHER_MODULE_BUILD)
-set_target_properties(pixie_tests_module PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
-target_link_libraries(pixie_tests PRIVATE pixie_tests_module)
+if(PIXIE_EVENTS)
+    target_sources(pixie_tests PRIVATE pxCallback.test.cpp pxEventHandler.test.cpp
+        pxSubscription.test.cpp pxEvent.test.cpp pxEventsAcrossModules.test.cpp)
+    target_link_libraries(pixie_tests PRIVATE pixie::events)
+    target_compile_definitions(pixie_tests PRIVATE PIXIE_TEST_EVENTS)
+    # A second module for the events, a shared library that hides its symbols as a DLL does, so it has
+    # its own copy of each type's tag (pxEventsOtherModule.hpp).
+    add_library(pixie_tests_module SHARED pxEventsOtherModule.cpp)
+    target_link_libraries(pixie_tests_module PRIVATE pixie::events)
+    target_compile_definitions(pixie_tests_module PRIVATE PX_OTHER_MODULE_BUILD)
+    set_target_properties(pixie_tests_module PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
+    target_link_libraries(pixie_tests PRIVATE pixie_tests_module)
+endif()
 
 if(PIXIE_MATH)
     target_sources(pixie_tests PRIVATE pxVec.test.cpp pxMat.test.cpp pxSegment.test.cpp)
@@ -36,10 +37,14 @@ endif()
 # does not fuse with its default /fp:precise.
 if(MSVC)
     target_compile_options(pixie_tests PRIVATE /W4 /WX /permissive-)
-    target_compile_options(pixie_tests_module PRIVATE /W4 /WX /permissive-)
+    if(TARGET pixie_tests_module)
+        target_compile_options(pixie_tests_module PRIVATE /W4 /WX /permissive-)
+    endif()
 else()
     target_compile_options(pixie_tests PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Werror -ffp-contract=off)
-    target_compile_options(pixie_tests_module PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Werror)
+    if(TARGET pixie_tests_module)
+        target_compile_options(pixie_tests_module PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Werror)
+    endif()
 endif()
 
 add_test(NAME pixie_tests COMMAND pixie_tests)

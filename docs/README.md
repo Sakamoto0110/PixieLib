@@ -26,8 +26,8 @@ owner of each fact. Contracts define requirements; records describe what was
 verified at a specific baseline.
 
 The [filesystem map](../FILESYSTEM.md) is the short local entry. The
-[workspace entry](../../../.governance/workplaces/void-workplace/README.md) routes
-shared coordination, and its [policy](../../../.governance/workplaces/void-workplace/docs/governance/documentation-policy.md)
+[workspace entry](../../.governance/workplaces/void-workplace/README.md) routes
+shared coordination, and its [policy](../../.governance/workplaces/void-workplace/docs/governance/documentation-policy.md)
 governs applicable shared constraints. PixieLib keeps the technical owners below;
 peer consumption does not imply parent authority. Unavailable workspace routes
 are explicitly not validated in a standalone checkout.
@@ -89,3 +89,16 @@ records the point/vector compatibility change. The
 | [Task template](templates/TASKLIST-SECTION.md) | Child decomposition without duplicating the parent |
 | [Closure template](templates/CLOSURE-RECORD.md) | Preserved roadmap intent, outcome, evidence and Git baseline |
 | [Other templates](templates/) | Module, proposal and legacy record shapes |
+
+
+## Events tracking adoption
+
+- [Selected planning and record rules](modules/events/TRACKING.md).
+- [Preparation evidence and activation limits](modules/events/ADOPTION-EVIDENCE.md).
+
+Existing history and archive routes remain unchanged.
+
+## Events adoption records
+
+- [Events HISTORY](modules/events/HISTORY.md): accepted tracking changes and evidence.
+- [Events CHANGELOG](modules/events/CHANGELOG.md): paired human-readable changes.

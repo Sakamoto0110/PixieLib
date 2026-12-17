@@ -37,7 +37,7 @@ evidence. Machine-local bindings route configuration and are not durable authori
 
 ## Authority
 
-The [Pixie workspace policy](../../../../.governance/workplaces/void-workplace/docs/governance/documentation-policy.md)
+The [Pixie workspace policy](../../../.governance/workplaces/void-workplace/docs/governance/documentation-policy.md)
 is the adopted parent for shared constraints and cross-project coordination.
 Its applicable rules take precedence within that scope. PixieLib retains its
 source, public API, layout and numeric contracts, build wiring, product acceptance
@@ -75,7 +75,7 @@ to its owner; they must not maintain a competing mutable copy.
 | Unconfirmed observations | Module `FINDINGS.md` |
 | Evidence requirements | Module `VALIDATION_REQUIREMENTS.md` |
 | Executed evidence | Canonical reports, recorded runs and original archive records; indexes link to those owners |
-| Completed outcomes and acceptance dispositions | `docs/history/`, linking evidence and the Git planning baseline |
+| Completed outcomes and acceptance dispositions | Module `HISTORY.md` in explicitly adopted tracking scopes; existing `docs/history/` closures retain their original ownership |
 | Legacy chronology, completed work, superseded state and dated rationale | `docs/archive/`, preserved at its original baselines |
 | Documentation structure and vocabulary | `docs/schemas/documentation-schema.json` |
 | Open questions and answers before promotion | `.local/` (unversioned; never authority) |
@@ -102,17 +102,24 @@ work needed to achieve those outcomes. TASKLIST decomposes only large items;
 children reference their parent and do not expand its scope. Owner instructions
 can authorize work; record the accepted scope without creating another queue.
 
-Completion preserves the roadmap block and its outcome in one document under
-`docs/history/`, linking evidence and incorporating only important nested details.
-Record original work IDs and the last planning commit. Remove completed entries
-from active TODO/TASKLIST; do not archive copies of all three lists. A completed
-child does not close its active roadmap parent. Keep permanent rules and freezes
-in their governing document. Legacy direct-owner work without a roadmap block
-states that limitation instead of inventing one.
+For an explicitly adopted tracking scope, HISTORY owns a new roadmap closure.
+Preserve the objective, rationale, criteria, their dispositions, related work IDs,
+planning baseline and evidence. A CHANGELOG entry, when useful, describes the same
+event with the same change ID, work and minute including UTC offset. One task or
+TODO completion updates local state only. A complete tasklist reports once to its
+TODO; a complete TODO group reports once to its roadmap item. Parent acceptance
+remains separate from child completion. Small TODOs do not require a TASKLIST.
 
-Use the history index to discover closures. Existing archive records remain
-unchanged at their historical baselines. Evidence records distinguish requirements,
-actual execution and limitations; a structural check cannot accept a product gate.
+Preserve completed identities and link targets. Lists may be reduced only while
+the original work identity, incoming links and planning baseline remain available.
+Existing standalone closures under `docs/history/` and all archive entries retain
+their original bodies, dates, IDs, evidence and owners. Unadopted scopes retain
+their current format until separately selected. Never invent missing legacy
+parentage, a Git commit or minute precision.
+
+The first selected scope is Events; its [adoption guide](../modules/events/TRACKING.md)
+defines paths and activation boundaries. Historical records before the opt-in
+marker retain their original contracts. A structural check is not product acceptance.
 
 ## Dependencies
 
@@ -157,7 +164,8 @@ Its records and router keep their original identities, bodies and baselines.
 The [history index](../history/README.md) routes completed outcomes to those
 records without copying them.
 
-For new completions, use the roadmap closure flow under `docs/history/`.
+For new completions in an adopted scope, use its HISTORY owner. Existing standalone
+closures under `docs/history/` remain valid historical owners.
 Preserve intent and outcome, link canonical evidence and record the planning
 commit. Do not copy complete TODO/TASKLIST sections or create separate decision,
 promotion and completion records for the same fact. Important nested decisions
@@ -185,8 +193,9 @@ Every record identifies what produced it, when, and in which commits:
 - `Original path`, for a moved or imported record; imported records from
   another repository name it in this field.
 
-A record about one module carries that module's key in `Boundary`; there is no
-second, per-module history.
+A legacy archive record about one module carries that module's key in `Boundary`.
+Do not duplicate that record in a module history. New HISTORY entries in adopted
+scopes own new events and link existing historical owners when relevant.
 
 [`docs/archive/README.md`](../archive/README.md) is a router: one table row per
 record, in `Archive ID` order, with the ID, date, type, origin, author, a
@@ -231,7 +240,7 @@ Required from creation:
 - `REFERENCE.md` is the single normative current technical contract.
 
 Created on demand, together with their first record: `ISSUES.md`,
-`FINDINGS.md`, `VALIDATION_REQUIREMENTS.md`, `VALIDATIONS.md`, `CHANGELOG.md`,
+`FINDINGS.md`, `VALIDATION_REQUIREMENTS.md`, `VALIDATIONS.md`, `HISTORY.md`, `CHANGELOG.md`,
 `INTERNALS.md`, `audits/`, and `migrations/`. The absence of an on-demand
 surface means no record has been written; it is not evidence that no defect,
 finding, or requirement exists.

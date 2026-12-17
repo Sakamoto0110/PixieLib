@@ -1,5 +1,7 @@
 #include <stdexcept>
 #include <string>
+#include <latch>
+#include <thread>
 #include <vector>
 
 #include <pixie/events/pxEventHandler.hpp>
@@ -348,10 +350,61 @@ static void TestForward() {
     }
 }
 
+static void TestConcurrentDispatch() {
+    pxEventHandler<> event;
+    std::latch entered(1), resume(1);
+    event.Add([&, first = true]() mutable {
+        if (std::exchange(first, false)) {
+            entered.count_down();
+            resume.wait();
+        }
+    });
+    int removed = 0, added = 0;
+    auto subscription = event.Subscribe([&] { ++removed; });
+    std::thread dispatcher([&] { event.Invoke(); });
+    entered.wait();
+    subscription.Unsubscribe();
+    event.Add([&] { ++added; });
+    PX_CHECK(!subscription.IsActive() && event.Count() == 2);
+    resume.count_down();
+    dispatcher.join();
+    PX_CHECK(removed == 0 && added == 0);
+    event.Invoke();
+    PX_CHECK(added == 1);
+
+    std::vector<std::jthread> workers;
+    for (int i = 0; i < 4; ++i) {
+        workers.emplace_back([&] {
+            for (int j = 0; j < 128; ++j) event.Invoke();
+        });
+    }
+    workers.clear();
+    PX_CHECK(added == 513);
+}
+
+static void TestConcurrentForwardTargetDestruction() {
+    pxEventHandler<> source;
+    auto target = std::make_unique<pxEventHandler<>>();
+    PX_CHECK(source.Forward(*target));
+    std::latch entered(1), resume(1);
+    target->Add([&] { entered.count_down(); resume.wait(); });
+    int late = 0;
+    auto subscription = target->Subscribe([&] { ++late; });
+    std::thread dispatcher([&] { source.Invoke(); });
+    entered.wait();
+    target.reset();
+    PX_CHECK(!subscription.IsActive() && source.IsEmpty());
+    resume.count_down();
+    dispatcher.join();
+    PX_CHECK(late == 0);
+}
+
 void TestEventHandler() {
     TestOrderAndIdentity();
     TestJoinAndCopy();
     TestReentrancy();
     TestArguments();
     TestForward();
+    TestConcurrentDispatch();
+    TestConcurrentForwardTargetDestruction();
 }

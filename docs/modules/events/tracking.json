@@ -1,0 +1,31 @@
+{
+  "requiredDocuments": [
+    "docs/modules/events/TRACKING.md",
+    "docs/modules/events/ADOPTION-EVIDENCE.md"
+  ],
+  "tracking": {
+    "version": 1,
+    "documents": [
+      {
+        "path": "ROADMAP.md",
+        "kind": "roadmap"
+      },
+      {
+        "path": "TODO.md",
+        "kind": "todo"
+      },
+      {
+        "path": "docs/modules/events/ISSUES.md",
+        "kind": "issues"
+      },
+      {
+        "path": "docs/modules/events/HISTORY.md",
+        "kind": "history"
+      },
+      {
+        "path": "docs/modules/events/CHANGELOG.md",
+        "kind": "changelog"
+      }
+    ]
+  }
+}

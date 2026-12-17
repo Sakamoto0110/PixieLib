@@ -92,8 +92,8 @@ in pairs, so there the last bit of a few `vec4` and `mat4` operations can differ
 ## Documentation
 
 - [Filesystem map](FILESYSTEM.md): local ownership, storage and focused reading routes.
-- [Pixie workspace](../../.governance/workplaces/void-workplace/README.md): shared coordination
-  when this checkout belongs to the workspace. Its [policy](../../.governance/workplaces/void-workplace/docs/governance/documentation-policy.md)
+- [Pixie workspace](../.governance/workplaces/void-workplace/README.md): shared coordination
+  when this checkout belongs to the workspace. Its [policy](../.governance/workplaces/void-workplace/docs/governance/documentation-policy.md)
   governs applicable shared constraints; PixieLib retains its technical contracts and local procedures.
 - [ROADMAP.md](https://github.com/Sakamoto0110/PixieLib/blob/main/ROADMAP.md): product direction,
   rationale, phase outcomes, acceptance criteria and guardrails.

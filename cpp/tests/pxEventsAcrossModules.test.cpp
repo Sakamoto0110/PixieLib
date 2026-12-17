@@ -1,4 +1,6 @@
 #include <utility>
+#include <barrier>
+#include <thread>
 
 #include <pixie/events/pxEventHandler.hpp>
 
@@ -34,5 +36,20 @@ void TestAcrossModules() {
         source(2);
         PX_CHECK(hits == 3);
         PX_CHECK(source.Unforward(other) && source.IsEmpty());
+    }
+
+    // Simultaneous inverse links must be coordinated even when each call comes from a different DLL.
+    for (int i = 0; i < 32; ++i) {
+        pxEventHandler<int> a, b;
+        std::barrier start(2);
+        bool bToA = false;
+        std::thread otherModule([&] {
+            start.arrive_and_wait();
+            bToA = ForwardInOtherModule(b, a);
+        });
+        start.arrive_and_wait();
+        const bool aToB = a.Forward(b);
+        otherModule.join();
+        PX_CHECK(aToB != bToA);
     }
 }

@@ -28,14 +28,19 @@ such as (4.2), are the questions answered in
 
 The `pixie::events` CMake target, headers only, C++20, in the global namespace,
 one concept per file under `cpp/events/include/pixie/events/`: `pxCallback.hpp`,
-`pxEventHandler.hpp`, `pxSubscription.hpp`, and `pxEvent.hpp`. It is a separate
+`pxEventHandler.hpp`, `pxSubscription.hpp`, `pxEvent.hpp`, and `pxEventInbox.hpp`. It is a separate
 module, so that whoever only wants the primitives does not pull it (1.10). It
 was ported from the `pxEvents.hpp` of 2023 (branch `indev`, `b961405`); the
 2023 `EventArgs`, `NOT_USE_STL`, `Dump`, and logger were left out (4.6).
 
-Ownership is by value, without smart pointers (1.8): a handler owns copies of
-its callbacks, and a callback owns its callable. Nothing here is thread-safe
-(4.4): a handler used from more than one thread needs a lock around it.
+The CMake option `PIXIE_EVENTS` defaults to `ON`. Disable it when consuming only
+other modules: no Events target or Events tests are created, and Threads is
+neither discovered nor required. With Events enabled, `Threads::Threads` remains
+a required interface dependency; the runtime synchronization contract is unchanged.
+
+A handler owns copies of its callbacks, and a callback owns its callable.
+Handlers share the lifetime of an active dispatch's storage. Subscriptions
+and forward links refer to that storage weakly.
 
 ## `pxCallback<TArgs...>`
 
@@ -88,19 +93,18 @@ Callbacks invoked in order, what a C# multicast delegate is.
 - **`Invoke` and `operator()`** call the callbacks in order. `Count()` is the
   number of live callbacks, `IsEmpty()` whether it is zero, and `Clear()`
   removes them all.
-- **Changes during an `Invoke`**: a callback added during an `Invoke` runs from
-  the next one on, as in C#; a callback removed before its turn does not run,
-  unlike C#, because the common case is a target that stopped existing (4.2).
-  The list never moves under the running callback, and a callback that removes
-  itself does not make the next one be skipped. A callback may destroy the
-  handler, as in `delete this`: the `Invoke` stops there, and the callback must
-  not touch its own captures afterwards. If a callback throws, the exception
-  leaves the `Invoke` and the handler stays usable.
+- **Changes during an `Invoke`**: a callback added during dispatch becomes
+  visible to the next invocation that starts after all overlapping invocations
+  finish. Removing a callback prevents delivery if the invocation has yet to
+  select it. Removing the current callback leaves the remaining order intact.
+  A callback may destroy its handler, which stops the rest of that dispatch.
+  If a callback throws, the exception leaves `Invoke` and the handler stays usable.
 - **Copy and move**: a copy gets the callbacks; the subscriptions and the
   forwards stay with the original. A move takes the callbacks, the
-  subscriptions, and the links that invoke it. Moving or assigning to a handler
-  from inside one of its own callbacks is a bug, reported through
-  `PX_EVENTS_ASSERT`, which is `assert` unless defined before the include.
+  subscriptions, and the links that invoke it. Copy assignment replaces the
+  callbacks and outgoing links but keeps incoming links. Coordinate moves with
+  calls on the moved object. Moving a handler during one of its invocations is
+  reported through `PX_EVENTS_ASSERT`, which defaults to `assert`.
 - **`Subscribe(callback)`** adds a callback and returns a `pxSubscription`
   (`[[nodiscard]]`) that removes it when it dies.
 - **`Forward(target)`** links two handlers live (4.6, 4.8): invoking this one
@@ -114,15 +118,25 @@ Callbacks invoked in order, what a C# multicast delegate is.
   ends it, but `-=` does not find it, and a copy of a handler, and `+=` with a
   handler, do not carry it.
 
+Each invocation keeps its own callback order. Multiple invocations can overlap,
+but calls to one registered callback are serialized, including internal copies
+and comparisons of that callable. The handler releases its registry lock before
+invoking user code. Shared objects captured by different callbacks, referenced
+arguments and standalone `pxCallback` objects need caller synchronization. A
+callback should return before waiting on work that needs to enter the same
+registered callback. Keep the handler object alive while starting calls on it.
+
 ## `pxSubscription`
 
 A move-only handle that keeps one callback subscribed while it lives and
 removes it when it dies or is assigned over. `Unsubscribe()` removes it now;
 `Detach()` lets go and leaves the callback subscribed until a `-=` or the end of
 the handler; `IsActive()` is true while it is linked to a living handler. If the
-handler dies first, the subscription only becomes inactive. A handler and its
-subscriptions form an intrusive list: the handler tells each one when it dies
-or moves, with no allocation and no shared ownership.
+handler dies first, the subscription becomes inactive. `Unsubscribe`, `Detach`
+and `IsActive` synchronize with the handler and with concurrent operations on
+the same live subscription. An invocation that already selected a callback may
+finish after unsubscription. Keep any borrowed callback targets alive while
+such invocations finish.
 
 ## `pxEvent<TOwner, TArgs...>`
 
@@ -131,9 +145,17 @@ Anyone can `+=`, `-=`, `Subscribe`, `Forward` it to a handler, and `Unforward`
 it. Only `TOwner` can invoke it, clear it, count it, copy it, move it, assign to
 it, or make it the target of a `Forward`.
 
+## `pxEventInbox<T>`
+
+`Post` appends an owned event under a mutex. `TryPost` refuses the append if
+the pending batch is at capacity. `Take` transfers the current batch
+in posting order. Racing producers are ordered by mutex acquisition. After the
+transfer, the consumer may invoke handlers on their owning thread without
+holding the mutex. Posts after the transfer wait for the next batch. Keep the
+inbox alive until producers have stopped using it.
+
 ## Non-goals
 
-- No thread safety (4.4).
 - No `EventArgs` type; the arguments are the template's (4.6).
 - No C# counterpart: C# has `event`.
 

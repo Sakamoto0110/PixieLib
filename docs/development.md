@@ -73,6 +73,11 @@ that are worth running before a push:
   the integer arithmetic must never be undefined behavior.
 - `-DPIXIE_MATH=OFF`: the primitives and the events build and pass without
   GLM.
+- `-DPIXIE_EVENTS=OFF`: omit the Events target and its tests, without discovering
+  or requiring Threads. Events remains enabled by default. Combine this with
+  `-DPIXIE_MATH=OFF` for primitives alone; their tests remain available. The CI
+  configuration also sets `-DCMAKE_DISABLE_FIND_PACKAGE_Threads=TRUE` to detect
+  accidental thread dependencies in that primitive-only configuration.
 
 CI includes MSVC. The [local MSVC runtime record](archive/msvc-md-validation-2026-10-28.md)
 also preserves a bounded Windows run with `/MD` in Release and Debug; it is not
@@ -157,15 +162,16 @@ goes into the package.
 ## Void Agent Workplace
 
 The workspace owns project profiles outside the VAW source repository. The
-active Pixie family contains Engine, Editor, Inspector and Lib at profile
-revision 4; product code and local project contracts remain independently owned.
+active Pixie family contains Engine, Editor, Inspector and Lib. Resolve the
+selected profile and workplace revisions through the launcher instead of treating
+a revision quoted in this guide as current. Product contracts remain independently owned.
 The Editor's `vaw-local` remote is a local binding identity, not publication.
 
 Use the activated workspace launcher from the project root in PowerShell 7:
 
 ```powershell
-& ../../.governance/vaw.ps1 -Action resolve-project-binding -Arguments @{ RepositoryPath = (Get-Location).Path }
-& ../../.governance/vaw.ps1 -Action resolve-workplace-binding -Arguments @{ WorkplacePath = (Resolve-Path ..).Path }
+& ../.governance/vaw.ps1 -Action resolve-project-binding -Arguments @{ RepositoryPath = (Get-Location).Path }
+& ../.governance/vaw.ps1 -Action resolve-workplace-binding -Arguments @{ WorkplacePath = (Resolve-Path ..).Path }
 ```
 
 The launcher selects external profiles, the explicit registry, and the installed
@@ -178,3 +184,14 @@ Do not use an old VAW checkout's default profile directory after rebind. A
 binding grants no publication authority. Standalone project build and validation
 still work without VAW. Never run `git clean -x` on the enclosing VAW checkout:
 its ignored `projects/` contains independent repositories and unpushed work.
+
+## Events tracking validation
+
+For the explicitly selected Events scope, follow [the tracking guide](modules/events/TRACKING.md).
+Use PowerShell 7 discovered through `Get-Command pwsh` or the running `$PSHOME`;
+do not assume a conventional installation directory or pin an application version path.
+Run native tracking checks and the unchanged project checker with `-Workspace
+-IncludeUntracked`. This includes new record surfaces before staging them in Git.
+Capture actual exit codes. Correct tool-launch errors with retained diagnostics;
+stop for a genuine VAW, record, binding or preservation failure. An uncommitted
+working copy uses file snapshots and preserved criteria, never an invented Git HEAD.

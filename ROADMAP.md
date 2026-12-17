@@ -128,3 +128,30 @@ for legacy work that had only a TODO or owner instruction.
 ## Freezes
 
 None.
+
+
+<!-- vaw-tracking:1 -->
+
+## PXL-EVENTS-ADOPTION-R001
+
+**Work ID:** PXL-EVENTS-ADOPTION-R001
+**Parent:** none
+**Status:** completed
+**Evidence:** [Actual adoption](docs/modules/events/ADOPTION-EVIDENCE.md#actual-adoption).
+**Acceptance:** A1-A3 below. Preparation is not production activation.
+**Child report:** PXL-EVENTS-ADOPTION-REPORT-R001-1
+
+Adopt additive Events tracking under the existing root hierarchy while preserving
+legacy records and project independence. The complete TODO group is
+PXL-EVENTS-ADOPTION-T001/T002 in [TODO](TODO.md).
+
+- A1: Prepare aligned documentation, native profile routes, bindings and all eight packages; qualify the full workspace and recovery rehearsal.
+- A2: Apply only the qualified change set after separate owner authorization, fresh inventory and a pause of affected writers; verify actual project/workplace resolution and records.
+- A3: Preserve existing records, frozen campaigns, revision-7 recovery and the retained old VAW. Record real adoption closure only after A2 succeeds.
+
+The owner authorized preparation on 14/11/2026, not migration. Laboratory closures
+are not production events and are not imported here. Activation remains gated.
+
+The later owner instruction authorized the canonical-root migration and bounded
+Events activation. The original preparation gate above describes that earlier
+phase; its satisfied outcome is recorded in the [adoption history](docs/modules/events/HISTORY.md#pxl-events-adoption-h001).

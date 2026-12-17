@@ -48,6 +48,20 @@ jobs:
       - name: Test
         run: ctest --test-dir build -C Release --output-on-failure
 
+      - name: Configure primitives without thread support
+        shell: bash
+        run: |
+          args=(-S cpp -B build-primitives -DCMAKE_BUILD_TYPE=Release -DPIXIE_MATH=OFF -DPIXIE_EVENTS=OFF -DPIXIE_BUILD_TESTS=ON -DCMAKE_DISABLE_FIND_PACKAGE_Threads=TRUE)
+          if [ -n "${{ matrix.cxx }}" ]; then args+=("-DCMAKE_CXX_COMPILER=${{ matrix.cxx }}"); fi
+          if [ -n "${{ matrix.flags }}" ]; then args+=("-DCMAKE_CXX_FLAGS=${{ matrix.flags }}"); fi
+          cmake "${args[@]}"
+
+      - name: Build primitives without thread support
+        run: cmake --build build-primitives --config Release
+
+      - name: Test primitives without thread support
+        run: ctest --test-dir build-primitives -C Release --output-on-failure
+
   dotnet:
     name: C# (${{ matrix.os }})
     runs-on: ${{ matrix.os }}

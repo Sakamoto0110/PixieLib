@@ -87,3 +87,9 @@ returns `false`.
 **Fix release:** the first release after 0.2.0
 
 **Roadmap:** none
+
+
+<!-- vaw-tracking:1 -->
+
+No new confirmed problem is created by adoption preparation. Original fixed
+issues above retain their evidence, identifiers and legacy semantics.
